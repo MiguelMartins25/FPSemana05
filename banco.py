@@ -2,8 +2,30 @@ import argparse
 
 
 class ContaBancaria:
-    pass
+    def __init__(self,titular,saldo,limite):
+        self.titular = titular
+        self.saldo = float(saldo)
+        self.limite = float(limite)
 
+    def depositar(self, valor):
+        if valor > 0:
+            self.saldo += valor
+            print(1)
+        else:
+            print(0)
+
+    def levantar(self, valor):
+        if valor <= self.saldo + self.limite:
+            self.saldo -= valor
+            print(1)
+        else:
+            print(0)
+
+    def exibir_saldo(self):
+        print(f"{self.saldo:.2f}")
+
+    def exibir_info(self):
+        print(f"[{self.titular}], [{self.saldo}], [{self.limite}]")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Gerir Uma Conta Bancária")
@@ -35,3 +57,19 @@ if __name__ == "__main__":
         conta.exibir_saldo()
     elif args.acao == "info":
         conta.exibir_info()
+
+
+# Atributos: #
+
+    # titular(string) #
+    # saldo(float) #
+    # limite(float) #
+
+# Métodos #
+
+    # ___init___(titular,slado,limite)-Inisializa os atributos da classe #
+    # depositar(valor): adiciona o valor passado ao saldo da conta. Se o valor for positivo, imprime 1, caso contrario, imprime 0.
+    # levantar(valor): Subtrai o valor passado ao saldo da conta. Se o valor for menor ou igual ao saldo disponivel, 
+# considerando o limite de crédito. Se a operação for bem sucedida, imprime 1, caso contrário imprime 0,
+    # exibir.saldo(): Imprime o saldo atual da conta com duas casas decimais.
+    # exibar.info(): imprime as informações da conta no formato "[titular], [saldo], [limite]"
